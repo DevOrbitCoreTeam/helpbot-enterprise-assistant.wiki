@@ -1,6 +1,6 @@
 # HelpBot Enterprise Assistant
 
-This repository contains CampusDesk, a role-based academic ERP demo, and HelpBot, a standalone AI support service with an embeddable web component. The services run independently; the ERP remains usable if HelpBot is offline.
+This repository contains CampusDesk, a role-based academic ERP demo, and HelpBot, a standalone AI support service with an embeddable web component. The services run independently; CampusDesk remains usable if HelpBot is offline.
 
 ## Architecture and local ports
 
@@ -21,11 +21,21 @@ The widget is not a separate service or npm package. HelpBot serves its script a
 - Gemini provider for live AI; HelpBot also has a deterministic mock provider for offline testing.
 - Pytest for HelpBot backend tests; Node's test runner for frontend tests; a Python E2E script for CampusDesk.
 
-## Release-candidate branch
+## Branches and release flow
 
-The checked-out branch is `release-candidate`. The repository workflow `Release Candidate Build` runs when a pull request targeting this branch is closed as merged. It compiles CampusDesk backend sources, runs HelpBot pytest tests, and builds/tests the frontend. The ERP E2E script is not run by that workflow because its HelpBot check currently encounters an `app.providers` import conflict.
+The team's intended branch flow is:
 
-The repository does not establish branch protection, required reviews, or merge strategy in the inspected files: **[TODO: verify]** with repository settings/maintainers. See [[Release Candidate Checklist]] before promotion.
+1. Developers create feature/fix branches from `release-candidate`.
+2. Each developer opens a pull request from their branch into `release-candidate`.
+3. After the implementation is ready, the developer requests testing in the same pull request.
+4. The tester records observations and evidence in PR comments. The developer fixes the findings and pushes updates to the same branch; testing repeats until the tester gives a green signal.
+5. A reviewer then reviews the code. If changes are requested, the developer updates the same branch; the tester performs a second verification round and records approval.
+6. Once testing and code review are approved, the developer branch is merged into `release-candidate`.
+7. At sprint end, `release-candidate` is merged into `develop`. When the main issues are resolved and the release is considered ready, `develop` is merged into `master`.
+
+See [[Development Guidelines]], [[Tester Guide]], and [[Release Candidate Checklist]] for the detailed responsibilities and gates.
+
+The checked-out branch and repository workflow may vary by checkout. The repository workflow `Release Candidate Build` is documented as running when a pull request targeting `release-candidate` is closed as merged. Confirm current workflow configuration and branch settings before relying on it. Branch protection, required approvals, merge strategy, and who is authorized to promote branches are **[TODO: verify]** with repository maintainers.
 
 ## More information
 
