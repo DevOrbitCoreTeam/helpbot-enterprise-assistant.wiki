@@ -116,55 +116,14 @@ Keep the full development and QA history in the same PR:
 - Tester: record second QA approval when review changes require re-verification.
 
 ## Branch flow summary
-
-```text
-GitHub Issue
-    |
-    v
-Sprint Planning and Assignment
-    |
-    v
-Developer Branch (created from release-candidate)
-    |
-    v
-Pull Request -> release-candidate
-    |
-    v
-First QA: Test -> Findings -> Fix -> Retest
-    |
-    v
-QA Green Signal
-    |
-    v
-Code Review
-    |
-    +---- Changes requested
-    |          |
-    |          v
-    |     Developer fixes and pushes
-    |          |
-    |          v
-    |     Second QA verification
-    |          |
-    |          v
-    |     QA approval
-    |
-    v
-PR approved and required checks pass
-    |
-    v
-Merge into release-candidate
-    |
-    v
-Sprint end: release-candidate -> develop
-    |
-    v
-Main release issues resolved and release approved
-    |
-    v
-develop -> master
-```
-
+<div align="center">
+  <img
+    src="https://github.com/user-attachments/assets/1e15e3b5-1dff-448c-aeaf-f89cc744346b"
+    alt="SDLC Workflow"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</div>
 ## Related Wiki pages
 
 - [[Developer Guide]]
