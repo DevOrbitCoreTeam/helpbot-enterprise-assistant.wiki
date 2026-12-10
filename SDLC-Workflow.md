@@ -8,7 +8,14 @@ The workflow uses GitHub Issues and Pull Requests (PRs) to track implementation,
 
 <!-- Add or embed the SDLC flowchart below this heading. -->
 
-_Add the workflow diagram here._
+<div align="center">
+  <img
+    src="https://github.com/user-attachments/assets/1e15e3b5-1dff-448c-aeaf-f89cc744346b"
+    alt="SDLC Workflow"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</div>
 
 ## Workflow stages
 
@@ -115,15 +122,8 @@ Keep the full development and QA history in the same PR:
 - Developer: push review updates to the same branch.
 - Tester: record second QA approval when review changes require re-verification.
 
-## Branch flow summary
-<div align="center">
-  <img
-    src="https://github.com/user-attachments/assets/1e15e3b5-1dff-448c-aeaf-f89cc744346b"
-    alt="SDLC Workflow"
-    width="900"
-    style="max-width: 100%; height: auto;"
-  />
-</div>
+
+
 ## Related Wiki pages
 
 - [[Developer Guide]]
